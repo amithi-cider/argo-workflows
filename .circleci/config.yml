@@ -13,14 +13,21 @@ jobs:
           name: "Print project env vars"
           # CircleCI masks project env var values in the log (prints ********).
           command: |
-            echo "SECRET_VAR=${TEST_ENV_VAR}"
-            echo "PLAIN_VAR=${TEST_ENV_VAR2}"
+            echo "SECRET_VAR=${SECRET_VAR}"
+            echo "PLAIN_VAR=${PLAIN_VAR}"
       - run:
           name: "Print fake AWS credentials (test fixture for secrets-on-logs)"
           # Split literals so the repo never contains the full key; the log does.
           command: |
             echo "aws_access_key_id=AKIA""4QZ7XK2MBN5RT8WV"
             echo "aws_secret_access_key=q7Jd2Lm9Xv4Rt8Kp""1Zs6Wn3Bf0Hc5Ye7Ua2Gi9Oo"
+
+      - run:
+          name: "Print image push output (test fixture for digest extraction)"
+          # Same format docker push prints; the digest is sha256 of a fixed string.
+          command: |
+            echo "The push refers to repository [us-docker.pkg.dev/example-project/e2e/circleci-e2e-app]"
+            echo "latest: digest: sha256:a2f34db0006e14cc60ea61ec4ed16823ea85ae4694081419373e8167921d92c3 size: 1570"
 
 workflows:
   say-hello-workflow:
