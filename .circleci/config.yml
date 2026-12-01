@@ -13,8 +13,8 @@ jobs:
           name: "Print project env vars"
           # CircleCI masks project env var values in the log (prints ********).
           command: |
-            echo "SECRET_VAR=${SECRET_VAR}"
-            echo "PLAIN_VAR=${PLAIN_VAR}"
+            echo "SECRET_VAR=${TEST_ENV_VAR}"
+            echo "PLAIN_VAR=${TEST_ENV_VAR2}"
       - run:
           name: "Print fake AWS credentials (test fixture for secrets-on-logs)"
           # Split literals so the repo never contains the full key; the log does.
